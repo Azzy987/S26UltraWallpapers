@@ -56,7 +56,8 @@ class BillingRepository @Inject constructor(
         const val PREMIUM_LIFETIME_PRODUCT_ID = com.droidates.s26ultrawallpapers.config.AppConfig.BILLING_LIFETIME_ID
     }
 
-    private val coroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val coroutineScopeJob = SupervisorJob()
+    private val coroutineScope = CoroutineScope(coroutineScopeJob + Dispatchers.IO)
     private lateinit var billingClient: BillingClient
     
     // Emulator detection
@@ -598,4 +599,12 @@ class BillingRepository @Inject constructor(
         
         return plans
     }
-} 
+
+    fun close() {
+        reconnectionJob?.cancel()
+        coroutineScopeJob.cancel()
+        if (::billingClient.isInitialized && billingClient.isReady) {
+            billingClient.endConnection()
+        }
+    }
+}

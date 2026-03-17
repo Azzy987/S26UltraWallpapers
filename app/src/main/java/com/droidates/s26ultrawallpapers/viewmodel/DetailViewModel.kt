@@ -372,9 +372,6 @@ class DetailViewModel @Inject constructor(
     private var loadingJob: Job? = null
     private var metadataJob: Job? = null
 
-    // Add new property for caching
-    private val imageCache = ConcurrentHashMap<String, Bitmap>()
-
     var permissionRequestType: PermissionRequestType = PermissionRequestType.DOWNLOAD
 
     private var hasIncrementedViews = false
@@ -1713,6 +1710,8 @@ class DetailViewModel @Inject constructor(
                         }
                     }
 
+                    bitmap.recycle()
+
                     if (success) {
                         Log.d("DetailViewModel", "Wallpaper set successfully")
                         withContext(Dispatchers.Main) {
@@ -1868,9 +1867,6 @@ class DetailViewModel @Inject constructor(
     override fun onCleared() {
         super.onCleared()
         loadingJob?.cancel()
-        // Clear cached bitmaps
-        imageCache.values.forEach { it.recycle() }
-        imageCache.clear()
     }
 
     /**

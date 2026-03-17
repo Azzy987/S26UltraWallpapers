@@ -65,6 +65,7 @@ class TrendingViewModel @Inject constructor(
                     hasSavedToCache = true
                     WallpaperDiskCache.getInstance(context).saveCollectionPage(CACHE_KEY_TRENDING, wallpapers)
                     Log.d(TAG, "Saved ${wallpapers.size} trending wallpapers to disk cache")
+                    return@launch
                 }
             }
         }

@@ -63,7 +63,7 @@ class HomeViewModel @Inject constructor(
 
         // Persist first-page results to disk cache once after Firestore load
         // so the next app open skips the Firestore round-trip entirely.
-        viewModelScope.launch(Dispatchers.IO) {
+        val cacheJob = viewModelScope.launch(Dispatchers.IO) {
             _wallpapers.collect { wallpapers ->
                 if (wallpapers.isNotEmpty() && !hasSavedToCache
                     && _currentSortOption.value == SortOption.LAUNCH_YEAR
@@ -71,6 +71,7 @@ class HomeViewModel @Inject constructor(
                     hasSavedToCache = true
                     WallpaperDiskCache.getInstance(context).saveCollectionPage(CACHE_KEY_HOME, wallpapers)
                     Log.d(TAG, "Saved ${wallpapers.size} home wallpapers to disk cache")
+                    return@launch
                 }
             }
         }

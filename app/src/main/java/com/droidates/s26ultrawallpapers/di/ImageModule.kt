@@ -42,11 +42,11 @@ object ImageModule {
             }
             .okHttpClient {
                 OkHttpClient.Builder()
-                    .connectTimeout(3, TimeUnit.SECONDS) // ULTRA FAST: Reduced to 3s for instant connections
-                    .readTimeout(5, TimeUnit.SECONDS) // ULTRA FAST: Reduced to 5s for fast reading
-                    .writeTimeout(5, TimeUnit.SECONDS) // ULTRA FAST: Reduced to 5s
-                    .callTimeout(10, TimeUnit.SECONDS) // ULTRA FAST: Reduced to 10s total for 2MB files
-                    .retryOnConnectionFailure(false) // ULTRA FAST: Disable retries for speed
+                    .connectTimeout(8, TimeUnit.SECONDS)
+                    .readTimeout(15, TimeUnit.SECONDS)
+                    .writeTimeout(15, TimeUnit.SECONDS)
+                    .callTimeout(30, TimeUnit.SECONDS)
+                    .retryOnConnectionFailure(true)
                     // ULTRA FAST: Minimized connection pool for immediate connections
                     .connectionPool(okhttp3.ConnectionPool(4, 1, TimeUnit.MINUTES))
                     .build()
@@ -59,8 +59,7 @@ object ImageModule {
             .networkCachePolicy(CachePolicy.ENABLED)
             // PERFORMANCE: Enable crossfade for smoother loading
             .crossfade(150) // Reduced crossfade duration for faster perceived loading
-            // HWUI FIX: Further reduce parallelism to prevent ViewRootImpl compilation blocking
-            .dispatcher(Dispatchers.IO.limitedParallelism(1)) // Reduced to 1 thread for maximum stability during startup
+            .dispatcher(Dispatchers.IO.limitedParallelism(3))
             .apply {
                 if (BuildConfig.DEBUG) {
                     // Completely disable logging for speed

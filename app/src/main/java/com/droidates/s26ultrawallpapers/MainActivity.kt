@@ -558,9 +558,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         } catch (e: Exception) {
-            if (VERBOSE_LOGGING) {
-                Log.e(TAG, "Error handling notification intent", e)
-            }
+            Log.e(TAG, "Error handling notification intent", e)
         }
     }
 
@@ -571,9 +569,7 @@ class MainActivity : ComponentActivity() {
                 icon = Icons.Default.Info
             )
         } catch (e: Exception) {
-            if (VERBOSE_LOGGING) {
-                Log.e(TAG, "Error showing toast", e)
-            }
+            Log.e(TAG, "Error showing toast", e)
         }
     }
 

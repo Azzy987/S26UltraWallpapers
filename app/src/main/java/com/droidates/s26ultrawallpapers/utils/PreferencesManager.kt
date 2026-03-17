@@ -42,6 +42,7 @@ class PreferencesManager @Inject constructor(context: Context) : AppInitializer.
         memoryCache[KEY_PRIVACY_POLICY_ACCEPTED] = sharedPreferences.getBoolean(KEY_PRIVACY_POLICY_ACCEPTED, false)
         memoryCache[KEY_ONBOARDING_COMPLETED] = sharedPreferences.getBoolean(KEY_ONBOARDING_COMPLETED, false)
         memoryCache[KEY_HAS_REQUESTED_NOTIFICATION_PERMISSION] = sharedPreferences.getBoolean(KEY_HAS_REQUESTED_NOTIFICATION_PERMISSION, false)
+        memoryCache[KEY_PAYWALL_SHOWN_AFTER_ONBOARDING] = sharedPreferences.getBoolean(KEY_PAYWALL_SHOWN_AFTER_ONBOARDING, false)
     }
     
     companion object {
@@ -372,10 +373,11 @@ class PreferencesManager @Inject constructor(context: Context) : AppInitializer.
     }
 
     fun isPaywallShownAfterOnboarding(): Boolean {
-        return sharedPreferences.getBoolean(KEY_PAYWALL_SHOWN_AFTER_ONBOARDING, false)
+        return memoryCache[KEY_PAYWALL_SHOWN_AFTER_ONBOARDING] as? Boolean ?: false
     }
 
     fun setPaywallShownAfterOnboarding(shown: Boolean) {
+        memoryCache[KEY_PAYWALL_SHOWN_AFTER_ONBOARDING] = shown
         ioScope.launch {
             sharedPreferences.edit(commit = false) {
                 putBoolean(KEY_PAYWALL_SHOWN_AFTER_ONBOARDING, shown)
