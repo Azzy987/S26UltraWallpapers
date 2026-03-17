@@ -222,3 +222,120 @@ Step 15 → Build release AAB → upload to Play Console
 - **Billing product ID mismatch** → purchase flow opens but returns `ITEM_UNAVAILABLE`
 - **Not updating fallback price** → paywall shows old price when Play Billing is slow to load
 - **Using production AdMob IDs during testing** → AdMob account flagged for invalid traffic
+
+---
+
+## Claude Code Kickoff Prompt
+
+*Copy this entire prompt and paste it into Claude Code at the start of a new rebranded project session. Fill in the bracketed values before sending.*
+
+```
+I have copied the S26 Ultra Wallpapers Android project and I am rebranding it as a new
+wallpaper app. The project is already open in this directory. Here are the new values
+for this app:
+
+NEW APP DETAILS
+--------------
+App Name:              [e.g. Pixel 10 Wallpapers]
+Package Name:          [e.g. com.droidates.pixel10wallpapers]
+Developer Name:        [e.g. Droidates]
+Support Email:         [e.g. droidates@gmail.com]
+Download Folder Name:  [e.g. Pixel10Wallpapers]
+Version Code:          1
+Version Name:          1.0
+
+FIREBASE
+--------
+google-services.json:  Already replaced in app/ directory
+Google Web Client ID:  [paste from Firebase Auth → Google Sign-In settings]
+
+FIRESTORE COLLECTION PATHS
+--------------------------
+Home wallpapers collection:      [e.g. Google]
+Trending collection:             [e.g. TrendingWallpapers]
+Categories collection:           [e.g. Categories]
+Banners top-level collection:    [e.g. Banners]
+Banners app namespace document:  [e.g. GoogleWallpapers]
+Banners sub-collection:          [e.g. Pixel10Banners]
+Users top-level collection:      [e.g. Users]
+Users app namespace document:    [e.g. GoogleWallpapers]
+Users sub-collection:            [e.g. Pixel10AndroidUsers]
+AppUpdate document name:         [e.g. Pixel10Wallpapers]
+Feature requests collection:     [e.g. RequestedUpdates]
+
+GOOGLE PLAY BILLING
+-------------------
+Lifetime product ID:   [e.g. pixel10lifetime]
+Fallback price:        [e.g. ₹199]
+(No monthly/yearly plans for new app — lifetime only)
+
+ADMOB
+-----
+AdMob App ID:          [e.g. ca-app-pub-XXXXXXXXXXXXXXXX~XXXXXXXXXX]
+Interstitial Ad ID:    [e.g. ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX]
+Rewarded Ad ID:        [e.g. ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX]
+Native Ad ID:          [e.g. ca-app-pub-XXXXXXXXXXXXXXXX/XXXXXXXXXX]
+(Use test IDs for now — I will tell you when to switch to real IDs)
+
+ROOM DATABASE
+-------------
+Database name:   [e.g. pixel10_wallpaper_db]
+Table name:      [e.g. pixel10favorites]
+
+SHARED PREFERENCES
+------------------
+Prefs file name: [e.g. pixel10_wallpapers_prefs]
+
+NOTIFICATION CHANNELS
+---------------------
+Default channel ID:   [e.g. pixel10_notifications]
+Default channel name: [e.g. Wallpaper Updates]
+Promo channel ID:     [e.g. pixel10_promo_notifications]
+Promo channel name:   [e.g. Promotions]
+
+URLS (host these pages yourself before release)
+-----------------------------------------------
+Privacy Policy URL:  [e.g. https://www.droidates.com/p/privacy-policy-pixel10.html]
+Terms of Use URL:    [e.g. https://www.droidates.com/p/terms-pixel10.html]
+Licenses URL:        [e.g. https://www.droidates.com/p/licenses-pixel10.html]
+
+ONBOARDING
+----------
+Welcome title:       [e.g. Welcome to Pixel 10 Wallpapers]
+Welcome description: [e.g. Explore a handpicked collection of stunning wallpapers
+                      designed for Pixel 10.]
+
+THEME NAME
+----------
+New theme name: [e.g. Pixel10Wallpapers]
+(replaces Theme.IPhone17Wallpapers everywhere)
+
+---
+
+TASK: Apply all of the above rebranding changes to this project now, one section at a time,
+in the following order:
+
+1. config/AppConfig.kt — update all constants
+2. app/build.gradle.kts — applicationId, versionCode, versionName
+3. AndroidManifest.xml — AdMob App ID meta-data, theme name
+4. res/values/strings.xml — app_name, notification channel strings
+5. res/values/themes.xml + res/values/splash_themes.xml + res/values-night/splash_themes.xml — rename theme
+6. utils/PolicyContent.kt — replace all occurrences of the old app name, developer name,
+   and email with the new values throughout the privacy policy and terms of use text
+7. data/local/entity/FavoriteEntity.kt — update @Entity(tableName) to match new TABLE_FAVORITES
+8. data/repository/BillingRepository.kt — update PREMIUM_MONTHLY_SUBSCRIPTION_ID and
+   PREMIUM_YEARLY_SUBSCRIPTION_ID to new product IDs (even if unused, keep for legacy)
+9. ui/screens/OnboardingScreen.kt — update welcome title and description text
+10. ui/screens/OnboardingPaywallScreen.kt — update any device-specific feature checklist text
+11. ui/screens/PremiumScreen.kt — update any device-specific feature checklist text
+
+After all changes are made:
+- Do a grep search for the old app name "S26 Ultra", "s26ultra", "IPhone17", "iphone17",
+  "Samsung" across all .kt and .xml files and report any remaining occurrences I need to
+  handle manually (like image assets or Play Console listing)
+- Build the debug APK to confirm there are no compile errors
+- Commit all changes with message "Rebrand to [New App Name]"
+
+Do not touch google-services.json (already replaced), app icons, or onboarding image
+drawables — I will replace those manually.
+```
